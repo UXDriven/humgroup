@@ -1,9 +1,9 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": "vite",
-  "installCommand": "unzip -oq humgroup-v3.zip && cd humgroup-v3 && npm ci --include=dev",
-  "buildCommand": "cd humgroup-v3 && npm run build",
-  "outputDirectory": "humgroup-v3/dist",
+  "installCommand": "mkdir -p .humgroup-source && unzip -oq 'humgroup-v3 com mosaico.zip' -d .humgroup-source && app=$(find .humgroup-source -name package.json -not -path '*/node_modules/*' -print -quit) && test -n \"$app\" && ln -sfn \"${app%/package.json}\" .humgroup-app && cd .humgroup-app && npm ci --include=dev",
+  "buildCommand": "root=$(pwd) && cd .humgroup-app && npm run build && mkdir -p \"$root/.humgroup-output\" && cp -a dist/. \"$root/.humgroup-output/\"",
+  "outputDirectory": ".humgroup-output",
   "headers": [
     {
       "source": "/assets/(.*)",

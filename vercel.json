@@ -1,8 +1,8 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": "vite",
-  "installCommand": "unzip -oq 'humgroup-v3 com mosaico.zip' -d source && p=$(find source -name package.json -print -quit) && ln -s \"${p%/package.json}\" app && cd app && npm ci --include=dev",
-  "buildCommand": "root=$(pwd) && cd app && npm run build && mkdir -p \"$root/output\" && cp -a dist/. \"$root/output/\" && cd \"$root\" && node crm-patch.mjs output",
+  "installCommand": "rm -rf crm-source crm-app && unzip -oq 'humgroup-v3 com mosaico.zip' -d crm-source && p=$(find crm-source -name package-lock.json -print -quit) && test -n \"$p\" && ln -s \"${p%/package-lock.json}\" crm-app && cd crm-app && npm ci --include=dev",
+  "buildCommand": "root=$(pwd) && cd crm-app && npm run build && mkdir -p \"$root/output\" && cp -a dist/. \"$root/output/\" && cd \"$root\" && node crm-patch.mjs output",
   "outputDirectory": "output",
   "headers": [
     {
